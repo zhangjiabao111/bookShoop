@@ -7,6 +7,27 @@
       </div>
       <div class="header-right">
         <span class="date">{{ currentDate }}</span>
+        <el-dropdown @command="handleCommand" trigger="click">
+          <div class="user-info">
+            <el-avatar :size="32" class="user-avatar">
+              <el-icon :size="18"><component :is="userInfo?.avatar || 'User'" /></el-icon>
+            </el-avatar>
+            <span class="username">{{ userInfo?.username || '用户' }}</span>
+            <el-icon class="dropdown-icon"><ArrowDown /></el-icon>
+          </div>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="profile">
+                <el-icon><User /></el-icon>
+                <span>个人信息</span>
+              </el-dropdown-item>
+              <el-dropdown-item divided command="logout">
+                <el-icon><SwitchButton /></el-icon>
+                <span>退出登录</span>
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
       </div>
     </el-header>
     <el-container>
@@ -33,12 +54,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessageBox, ElMessage } from 'element-plus'
+import { getUserInfo, logout, type UserInfo } from '@/utils/auth'
 
 const route = useRoute()
+const router = useRouter()
 
 const currentRoute = computed(() => route.path)
+const userInfo = ref<UserInfo | null>(null)
 
 const menuItems = [
   { path: '/overview', title: '数据概览', icon: 'DataAnalysis' },
@@ -60,7 +85,56 @@ const updateDate = () => {
   })
 }
 
-updateDate()
+const loadUserInfo = () => {
+  userInfo.value = getUserInfo()
+}
+
+const handleLogout = async () => {
+  try {
+    await ElMessageBox.confirm('确定要退出登录吗？', '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
+    
+    logout()
+    ElMessage.success('已退出登录')
+    router.push('/login')
+  } catch {
+  }
+}
+
+const handleProfile = () => {
+  ElMessage.info('个人信息功能开发中...')
+}
+
+const handleCommand = (command: string) => {
+  switch (command) {
+    case 'profile':
+      handleProfile()
+      break
+    case 'logout':
+      handleLogout()
+      break
+  }
+}
+
+let dateInterval: number | null = null
+
+onMounted(() => {
+  updateDate()
+  loadUserInfo()
+  
+  dateInterval = window.setInterval(() => {
+    updateDate()
+  }, 60000)
+})
+
+onUnmounted(() => {
+  if (dateInterval) {
+    clearInterval(dateInterval)
+  }
+})
 </script>
 
 <style scoped>
@@ -90,10 +164,57 @@ updateDate()
   letter-spacing: 1px;
 }
 
-.header-right .date {
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.date {
   color: #fff;
   font-size: 14px;
   opacity: 0.9;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+.user-info:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.user-avatar {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.user-avatar .el-icon {
+  color: #fff;
+}
+
+.username {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dropdown-icon {
+  color: #fff;
+  font-size: 12px;
+  transition: transform 0.3s ease;
+}
+
+:deep(.el-dropdown-menu__item) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .app-aside {
