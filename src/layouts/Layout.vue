@@ -2,7 +2,9 @@
   <el-container class="app-container">
     <el-header class="app-header">
       <div class="header-left">
-        <el-icon :size="32" color="#fff"><Reading /></el-icon>
+        <div class="logo-wrapper">
+          <el-icon :size="24" color="#409eff"><Reading /></el-icon>
+        </div>
         <span class="title">亚马逊畅销图书数据分析系统</span>
       </div>
       <div class="header-right">
@@ -10,7 +12,7 @@
         <el-dropdown @command="handleCommand" trigger="click">
           <div class="user-info">
             <el-avatar :size="32" class="user-avatar">
-              <el-icon :size="18"><component :is="userInfo?.avatar || 'User'" /></el-icon>
+              <el-icon :size="16"><component :is="userInfo?.avatar || 'User'" /></el-icon>
             </el-avatar>
             <span class="username">{{ userInfo?.username || '用户' }}</span>
             <el-icon class="dropdown-icon"><ArrowDown /></el-icon>
@@ -30,15 +32,13 @@
         </el-dropdown>
       </div>
     </el-header>
-    <el-container>
+    <el-container class="main-container">
       <el-aside width="220px" class="app-aside">
         <el-menu
           :default-active="currentRoute"
           class="aside-menu"
           router
-          background-color="transparent"
-          text-color="#fff"
-          active-text-color="#fff"
+          :collapse-transition="false"
         >
           <el-menu-item v-for="item in menuItems" :key="item.path" :index="item.path">
             <el-icon><component :is="item.icon" /></el-icon>
@@ -141,28 +141,29 @@ onUnmounted(() => {
 .app-container {
   height: 100vh;
   overflow: hidden;
+  background-color: #f5f7fa;
 }
 
 :deep(.el-header) {
   height: 60px !important;
   line-height: 60px !important;
   flex-shrink: 0;
+  padding: 0 !important;
 }
 
-:deep(.el-container) {
+.main-container {
   height: calc(100vh - 60px);
   overflow: hidden;
 }
 
 .app-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-color: #fff;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 30px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  position: sticky;
-  top: 0;
+  padding: 0 24px;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+  position: relative;
   z-index: 100;
 }
 
@@ -172,23 +173,36 @@ onUnmounted(() => {
   gap: 12px;
 }
 
+.logo-wrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-wrapper .el-icon {
+  color: #fff !important;
+}
+
 .title {
-  color: #fff;
-  font-size: 22px;
+  color: #303133;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
 .header-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
 }
 
 .date {
-  color: #fff;
-  font-size: 14px;
-  opacity: 0.9;
+  color: #606266;
+  font-size: 13px;
 }
 
 .user-info {
@@ -197,17 +211,16 @@ onUnmounted(() => {
   gap: 8px;
   cursor: pointer;
   padding: 6px 12px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.15);
-  transition: all 0.3s ease;
+  border-radius: 6px;
+  transition: all 0.2s ease;
 }
 
 .user-info:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background-color: #f5f7fa;
 }
 
 .user-avatar {
-  background: rgba(255, 255, 255, 0.3);
+  background-color: #409eff;
 }
 
 .user-avatar .el-icon {
@@ -215,15 +228,15 @@ onUnmounted(() => {
 }
 
 .username {
-  color: #fff;
+  color: #303133;
   font-size: 14px;
   font-weight: 500;
 }
 
 .dropdown-icon {
-  color: #fff;
+  color: #909399;
   font-size: 12px;
-  transition: transform 0.3s ease;
+  transition: transform 0.2s ease;
 }
 
 :deep(.el-dropdown-menu__item) {
@@ -235,31 +248,46 @@ onUnmounted(() => {
 :deep(.el-aside) {
   width: 220px !important;
   flex-shrink: 0;
+  border-right: 1px solid #e4e7ed;
 }
 
 .app-aside {
-  background: linear-gradient(180deg, #2d3748 0%, #1a202c 100%);
-  padding-top: 20px;
+  background-color: #fff;
   height: 100%;
   overflow-y: auto;
-  position: sticky;
-  top: 0;
 }
 
 .aside-menu {
-  background: transparent;
-  border-right: none;
+  border-right: none !important;
+  height: 100%;
 }
 
-.aside-menu .el-menu-item {
-  margin: 4px 12px;
-  border-radius: 8px;
-  height: 50px;
-  line-height: 50px;
+:deep(.el-menu) {
+  background-color: #fff !important;
+  border-right: none !important;
 }
 
-.aside-menu .el-menu-item:hover {
-  background: rgba(255, 255, 255, 0.1);
+:deep(.el-menu-item) {
+  height: 50px !important;
+  line-height: 50px !important;
+  margin: 4px 12px !important;
+  border-radius: 6px !important;
+  color: #606266 !important;
+}
+
+:deep(.el-menu-item:hover) {
+  background-color: #ecf5ff !important;
+  color: #409eff !important;
+}
+
+:deep(.el-menu-item.is-active) {
+  background-color: #ecf5ff !important;
+  color: #409eff !important;
+  font-weight: 500;
+}
+
+:deep(.el-menu-item .el-icon) {
+  margin-right: 10px !important;
 }
 
 :deep(.el-main) {
@@ -268,7 +296,7 @@ onUnmounted(() => {
 }
 
 .app-main {
-  background: #f0f2f5;
+  background-color: #f5f7fa;
   padding: 20px;
   height: 100%;
   overflow-y: auto;
