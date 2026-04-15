@@ -10,8 +10,7 @@ html, body, #app {
 }
 
 body {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  background-attachment: fixed;
+  background-color: #f5f7fa;
 }
 
 .main-container {
@@ -20,10 +19,9 @@ body {
 }
 
 .card-wrapper {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
 .chart-card {
@@ -32,45 +30,54 @@ body {
 }
 
 .section-title {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: #303133;
   margin-bottom: 16px;
   padding-left: 12px;
-  border-left: 4px solid #409eff;
+  border-left: 3px solid #409eff;
 }
 
 .stat-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 12px;
+  background: #fff;
+  border-radius: 8px;
   padding: 24px;
-  color: #fff;
+  color: #303133;
   text-align: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #ebeef5;
 }
 
 .stat-card .value {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
   margin-bottom: 8px;
+  color: #409eff;
 }
 
 .stat-card .label {
   font-size: 14px;
-  opacity: 0.9;
+  color: #909399;
 }
 
 .el-table {
   border-radius: 8px;
   overflow: hidden;
+  border: 1px solid #ebeef5;
 }
 
 .el-table th {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-  color: #fff !important;
+  background-color: #fafafa !important;
+  color: #606266 !important;
+  font-weight: 600;
 }
 
 .el-table--striped .el-table__body tr.el-table__row--striped td {
-  background: #f5f7fa;
+  background: #fafafa;
+}
+
+.el-table td, .el-table th.is-leaf {
+  border-bottom: 1px solid #ebeef5;
 }
 
 .el-pagination {
@@ -79,16 +86,18 @@ body {
 }
 
 .el-card {
-  border: none;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #ebeef5;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
 
 .el-card__header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
-  border-radius: 12px 12px 0 0;
+  background-color: #fafafa;
+  color: #303133;
+  border-radius: 8px 8px 0 0;
   padding: 16px 20px;
+  border-bottom: 1px solid #ebeef5;
+  font-weight: 600;
 }
 
 .el-form-item__label {
@@ -97,12 +106,13 @@ body {
 }
 
 .el-button--primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border: none;
+  background-color: #409eff;
+  border-color: #409eff;
 }
 
 .el-button--primary:hover {
-  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  background-color: #66b1ff;
+  border-color: #66b1ff;
 }
 
 :deep(.el-menu) {
@@ -110,6 +120,6 @@ body {
 }
 
 :deep(.el-menu-item.is-active) {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
+  background-color: #ecf5ff !important;
+  color: #409eff !important;
 }
