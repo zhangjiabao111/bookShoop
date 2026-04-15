@@ -139,7 +139,19 @@ onUnmounted(() => {
 
 <style scoped>
 .app-container {
-  height: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+:deep(.el-header) {
+  height: 60px !important;
+  line-height: 60px !important;
+  flex-shrink: 0;
+}
+
+:deep(.el-container) {
+  height: calc(100vh - 60px);
+  overflow: hidden;
 }
 
 .app-header {
@@ -149,6 +161,9 @@ onUnmounted(() => {
   align-items: center;
   padding: 0 30px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .header-left {
@@ -217,9 +232,18 @@ onUnmounted(() => {
   gap: 8px;
 }
 
+:deep(.el-aside) {
+  width: 220px !important;
+  flex-shrink: 0;
+}
+
 .app-aside {
   background: linear-gradient(180deg, #2d3748 0%, #1a202c 100%);
   padding-top: 20px;
+  height: 100%;
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
 }
 
 .aside-menu {
@@ -238,8 +262,15 @@ onUnmounted(() => {
   background: rgba(255, 255, 255, 0.1);
 }
 
+:deep(.el-main) {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
 .app-main {
   background: #f0f2f5;
   padding: 20px;
+  height: 100%;
+  overflow-y: auto;
 }
 </style>
